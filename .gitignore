@@ -37,6 +37,7 @@ htmlcov/
 !/CHANGELOG.md
 !/CONTRIBUTING.md
 !/SECURITY.md
+!/Agent设计文档.md
 
 # Dependencies, caches and build output
 .venv/
