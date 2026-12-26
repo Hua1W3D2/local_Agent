@@ -1,0 +1,56 @@
+# Local configuration and credentials. Only the empty root template is public.
+.env*
+*.env
+!/.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Agent sessions, generated programs, datasets and logs
+data/
+workspace/
+/workspace_backup*/
+.agent-logs/
+*.log
+*.jsonl
+
+# Local evaluation suite, frozen baseline and test runs
+/evals/
+/tests/
+/test_*.py
+/*_test.py
+/requirements-dev.txt
+test-results/
+.playwright-mcp/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local notes and design drafts. Put public guides under docs/.
+/.local/
+/docs/superpowers/
+/docs/static-review-*.md
+/*.md
+!/README.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+
+# Dependencies, caches and build output
+.venv/
+__pycache__/
+.ruff_cache/
+*.py[cod]
+node_modules/
+/frontend/dist/
+*.tsbuildinfo
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.bak
+*~
