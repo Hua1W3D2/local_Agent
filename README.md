@@ -22,7 +22,7 @@ DEEPSEEK_API_KEY=在本地替换为自己的密钥
 
 请将 [.env.example](.env.example) 中的密钥留空。不要把密钥写到前端代码或 `VITE_*` 变量里。默认的会话目录 `data/` 和工作目录 `workspace/` 已由 Git 忽略。若自定义这些路径，请在提交前排除新目录，并检查截图和日志中是否含有敏感信息。
 
-按 Ctrl+C 停止服务，保存配置后再运行 `.\start.cmd`，访问 **http://127.0.0.1:8000**。已有依赖和构建产物时，双击 `start.cmd` 或运行 `.\start.cmd` 即可，不会重复安装或构建。端口以启动日志为准。
+按 Ctrl+C 停止服务，保存配置后再运行 `.\start.cmd`，访问 http://127.0.0.1:8000。已有依赖和构建产物时，双击 `start.cmd` 或运行 `.\start.cmd` 即可，不会重复安装或构建。端口以启动日志为准。
 
 没有密钥也可以启动页面、创建会话和查看历史；发送任务会明确提示尚未配置。不会自动切换到测试模型。API 文档位于 `/docs`。
 
@@ -100,35 +100,35 @@ Planning 的 `work.acceptance_ids` 只关联本步能完整核验的任务级验
 
 配置从项目 `.env` 或进程环境读取，环境变量优先。下表列出使用 `.env.example` 创建配置后的初始值。修改后重启后端。
 
-| 变量                         | 默认值                            | 用途                                                                             |
-| ---------------------------- | --------------------------------- | -------------------------------------------------------------------------------- |
-| `DEEPSEEK_API_KEY`           | 空                                | 仅后端读取的密钥                                                                 |
-| `DEEPSEEK_BASE_URL`          | `https://api.deepseek.com`        | Chat Completions API 根地址                                                      |
-| `ASSISTANT_MODEL`            | `deepseek-v4-pro`                 | 任务理解、执行、步骤检查、最终验收和回答                                         |
-| `ASSISTANT_EFFORT`           | `high`                            | 助手模型思考强度                                                                 |
-| `ASSISTANT_MAX_TOKENS`       | `32768`                           | 助手和步骤检查器的单次输出 token 预算                                            |
-| `ASSISTANT_MAX_TOKENS_LIMIT` | `65536`                           | 助手输出截断后，重试允许使用的最大输出预算                                       |
-| `PLANNER_MODEL`              | 继承 `ASSISTANT_MODEL`            | 初始计划与失败后的重新规划                                                       |
-| `PLANNER_EFFORT`             | 继承 `ASSISTANT_EFFORT`           | 规划模型思考强度                                                                 |
-| `PLANNER_MAX_TOKENS`         | 继承 `ASSISTANT_MAX_TOKENS`       | 规划模型的单次输出 token 预算                                                    |
-| `PLANNER_MAX_TOKENS_LIMIT`   | 继承 `ASSISTANT_MAX_TOKENS_LIMIT` | 规划输出截断后的重试预算上限                                                     |
-| `REVIEWER_MODEL`             | `deepseek-flash`                  | 独立工具审核模型                                                                 |
-| `REVIEWER_EFFORT`            | `off`                             | 审核模型思考强度                                                                 |
-| `REVIEWER_MAX_TOKENS`        | `8192`                            | 审核模型的单次输出 token 预算                                                    |
-| `REVIEWER_MAX_TOKENS_LIMIT`  | `16384`                           | 审核输出截断后的重试预算上限                                                     |
-| `MODEL_TIMEOUT`              | `300`                             | 模型请求的网络等待超时，秒                                                       |
-| `MAX_MODEL_RETRIES`          | `1`                               | 每次模型调用最多额外尝试次数，0 关闭，最大 5                                     |
-| `PLANNER_REQUEST_TIMEOUT_SECONDS` | `75`                         | 单次初始规划/重新规划及其内部重试共用的时限，单位为秒 |
-| `TOOL_TIMEOUT`               | `60`                              | 单条 Bash 命令超时，秒                                                           |
-| `TRAINING_TIMEOUT`           | `600`                             | 明确训练任务的 Bash 超时档位，秒，仍须逐条审核                                   |
-| `TOOL_OUTPUT_LIMIT`          | `32000`                           | stdout、stderr 各自保留的最大字节数                                              |
-| `ORCHESTRATION`              | `full`                            | 默认完整编排；`prompts`、`verified` 用于消融实验，`legacy` 用于原协议兼容测试    |
-| `CONTEXT_CHARS`              | `64000`                           | 完整模式下机器消息的字符预算；用户原文及最新完整工具组保留，因此不是总请求硬上限 |
-| `SESSION_ROOT`               | `data/sessions`                   | JSONL 会话目录                                                                   |
-| `AGENT_WORKSPACE`            | `workspace`                       | 工具初始工作目录                                                                 |
-| `BASH_PATH`                  | 自动发现                          | Windows 优先查找 Git 安装目录中的 Bash                                           |
-| `BASH_COMMAND_MAX_CHARS`     | `64000`                           | 单次 Bash 命令的最大字符数，须为正整数；修改后重启后端                           |
-| `HOST` / `PORT`              | `127.0.0.1` / `8000`              | 本机监听地址及端口                                                               |
+| 变量                              | 默认值                            | 用途                                                                             |
+| --------------------------------- | --------------------------------- | -------------------------------------------------------------------------------- |
+| `DEEPSEEK_API_KEY`                | 空                                | 仅后端读取的密钥                                                                 |
+| `DEEPSEEK_BASE_URL`               | `https://api.deepseek.com`        | Chat Completions API 根地址                                                      |
+| `ASSISTANT_MODEL`                 | `deepseek-v4-pro`                 | 任务理解、执行、步骤检查、最终验收和回答                                         |
+| `ASSISTANT_EFFORT`                | `high`                            | 助手模型思考强度                                                                 |
+| `ASSISTANT_MAX_TOKENS`            | `32768`                           | 助手和步骤检查器的单次输出 token 预算                                            |
+| `ASSISTANT_MAX_TOKENS_LIMIT`      | `65536`                           | 助手输出截断后，重试允许使用的最大输出预算                                       |
+| `PLANNER_MODEL`                   | 继承 `ASSISTANT_MODEL`            | 初始计划与失败后的重新规划                                                       |
+| `PLANNER_EFFORT`                  | 继承 `ASSISTANT_EFFORT`           | 规划模型思考强度                                                                 |
+| `PLANNER_MAX_TOKENS`              | 继承 `ASSISTANT_MAX_TOKENS`       | 规划模型的单次输出 token 预算                                                    |
+| `PLANNER_MAX_TOKENS_LIMIT`        | 继承 `ASSISTANT_MAX_TOKENS_LIMIT` | 规划输出截断后的重试预算上限                                                     |
+| `REVIEWER_MODEL`                  | `deepseek-flash`                  | 独立工具审核模型                                                                 |
+| `REVIEWER_EFFORT`                 | `off`                             | 审核模型思考强度                                                                 |
+| `REVIEWER_MAX_TOKENS`             | `8192`                            | 审核模型的单次输出 token 预算                                                    |
+| `REVIEWER_MAX_TOKENS_LIMIT`       | `16384`                           | 审核输出截断后的重试预算上限                                                     |
+| `MODEL_TIMEOUT`                   | `300`                             | 模型请求的网络等待超时，秒                                                       |
+| `MAX_MODEL_RETRIES`               | `1`                               | 每次模型调用最多额外尝试次数，0 关闭，最大 5                                     |
+| `PLANNER_REQUEST_TIMEOUT_SECONDS` | `75`                              | 单次初始规划/重新规划及其内部重试共用的时限，单位为秒                            |
+| `TOOL_TIMEOUT`                    | `60`                              | 单条 Bash 命令超时，秒                                                           |
+| `TRAINING_TIMEOUT`                | `600`                             | 明确训练任务的 Bash 超时档位，秒，仍须逐条审核                                   |
+| `TOOL_OUTPUT_LIMIT`               | `32000`                           | stdout、stderr 各自保留的最大字节数                                              |
+| `ORCHESTRATION`                   | `full`                            | 默认完整编排；`prompts`、`verified` 用于消融实验，`legacy` 用于原协议兼容测试    |
+| `CONTEXT_CHARS`                   | `64000`                           | 完整模式下机器消息的字符预算；用户原文及最新完整工具组保留，因此不是总请求硬上限 |
+| `SESSION_ROOT`                    | `data/sessions`                   | JSONL 会话目录                                                                   |
+| `AGENT_WORKSPACE`                 | `workspace`                       | 工具初始工作目录                                                                 |
+| `BASH_PATH`                       | 自动发现                          | Windows 优先查找 Git 安装目录中的 Bash                                           |
+| `BASH_COMMAND_MAX_CHARS`          | `64000`                           | 单次 Bash 命令的最大字符数，须为正整数；修改后重启后端                           |
+| `HOST` / `PORT`                   | `127.0.0.1` / `8000`              | 本机监听地址及端口                                                               |
 
 强度配置为 `off / low / medium / high / xhigh / max`。Off 关闭 thinking；Low 映射 low；Medium、High、Xhigh 映射 high；Max 映射 max。参考 [DeepSeek 思考模式文档](https://api-docs.deepseek.com/guides/thinking_mode)。
 
@@ -230,7 +230,7 @@ Set-Location frontend
 npm.cmd run dev
 ```
 
-访问 **http://127.0.0.1:5173**。Vite 默认将 API 请求转发到端口 8000。如果修改了后端端口，请同步修改 [Vite 代理配置](frontend/vite.config.ts)。如需更新双击启动时使用的页面，在 `frontend` 目录执行 `npm.cmd run build`。
+访问 http://127.0.0.1:5173。Vite 默认将 API 请求转发到端口 8000。如果修改了后端端口，请同步修改 [Vite 代理配置](frontend/vite.config.ts)。如需更新双击启动时使用的页面，在 `frontend` 目录执行 `npm.cmd run build`。
 
 在默认端口下，后端运行后可用以下命令检查服务。此请求不会调用模型。
 
