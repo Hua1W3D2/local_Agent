@@ -22,7 +22,7 @@ DEEPSEEK_API_KEY=在本地替换为自己的密钥
 
 请将 [.env.example](.env.example) 中的密钥留空。不要把密钥写到前端代码或 `VITE_*` 变量里。默认的会话目录 `data/` 和工作目录 `workspace/` 已由 Git 忽略。若自定义这些路径，请在提交前排除新目录，并检查截图和日志中是否含有敏感信息。
 
-按 Ctrl+C 停止服务，保存配置后再运行 `.\start.cmd`，访问 http://127.0.0.1:8000。已有依赖和构建产物时，双击 `start.cmd` 或运行 `.\start.cmd` 即可，不会重复安装或构建。端口以启动日志为准。
+按 Ctrl+C 停止服务，保存配置后再运行 `.\start.cmd`，访问 `http://127.0.0.1:8000`。已有依赖和构建产物时，双击 `start.cmd` 或运行 `.\start.cmd` 即可，不会重复安装或构建。端口以启动日志为准。
 
 没有密钥也可以启动页面、创建会话和查看历史；发送任务会明确提示尚未配置。不会自动切换到测试模型。API 文档位于 `/docs`。
 
@@ -230,7 +230,7 @@ Set-Location frontend
 npm.cmd run dev
 ```
 
-访问 http://127.0.0.1:5173。Vite 默认将 API 请求转发到端口 8000。如果修改了后端端口，请同步修改 [Vite 代理配置](frontend/vite.config.ts)。如需更新双击启动时使用的页面，在 `frontend` 目录执行 `npm.cmd run build`。
+访问 `http://127.0.0.1:5173`。Vite 默认将 API 请求转发到端口 8000。如果修改了后端端口，请同步修改 [Vite 代理配置](frontend/vite.config.ts)。如需更新双击启动时使用的页面，在 `frontend` 目录执行 `npm.cmd run build`。
 
 在默认端口下，后端运行后可用以下命令检查服务。此请求不会调用模型。
 
